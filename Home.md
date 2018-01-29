@@ -63,3 +63,75 @@ Detailed configurations guide:
 | `RandomPOSTLength` | `Int32` | Data length of `POST` requests. |
 | `RandomHEAD` | `Boolean` | Send `HEAD` requests randomly. |
 | `RandomHEADRate` | `Byte` (0 ~ 100) | The probability of sending `HEAD` requests.  |
+
+# Sample
+
+You want to try `http://domain.tld` and `https://domain.tld`:
+```json
+...
+"TeaCupTargets": [
+    {
+      "Url": "http://domain.tld",
+      "Threads": 1
+    },
+    {
+      "Url": "https://domain.tld",
+      "Threads": 1
+    }
+  ],
+...
+```
+... This site didn't supply a valid TLS Certificate but you still wanted to continue:
+```json
+"DisableSSLValidation": true,
+```
+... Continue requesting even if the server is responding errors:
+```json
+"IgnoreHTTPError": true,
+```
+... Send 256-bytes' POST requests randomly with 50% probability:
+```json
+"RandomPOST": true,
+"RandomPOSTRate": 50,
+"RandomPOSTLength": 256,
+```
+... Add some cookies to make it more sweet:
+```json
+"ExtraHTTPHeaders": [
+  {
+    "HType": 25,
+    "Content": "logged_in=yes"
+  },
+  {
+    "HType": 25,
+    "Content": "userid=ffffffff-ffff-ffff-ffff-ffffffffffff"
+  }
+],
+```
+
+## IP + Host
+
+Looking up DNS could significantly slow ItalianCannon down.
+
+And if you want to resolve a hostname to a special IP address, try this:
+
+Request `domain.tld` resolved as `192.168.10.91`
+
+```json
+...
+"TeaCupTargets": [
+  {
+    "Url": "http://192.168.10.91",
+    "Threads": 1
+  }
+],
+...
+"ExtraHTTPHeaders": [
+  {
+    "HType": 28,
+    "Content": "domain.tld"
+  }
+],
+...
+```
+... so that ItalianCannon will request `192.168.10.91` directly without resolving DNS names. And send a `Host=domain.tld` header with each request.
