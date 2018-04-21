@@ -28,4 +28,8 @@ This script will automatically download pre-compiled ItalianCannon binary file f
 
 ## Try Silent Mode
 
+Console output sometimes eats up performance, too.
 
+### To Improve Performance
+
+Try to change `"SilentMode": false` to `SilentMode: true` in configurations file.
