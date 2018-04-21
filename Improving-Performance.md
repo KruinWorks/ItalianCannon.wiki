@@ -32,4 +32,4 @@ Console output sometimes eats up performance, too.
 
 ### To Improve Performance
 
-Try to change `"SilentMode": false` to `SilentMode: true` in configurations file.
+Try to change `"SilentMode": false` to `SilentMode: true` in the configurations file.
