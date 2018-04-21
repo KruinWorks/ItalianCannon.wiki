@@ -11,7 +11,7 @@ There still requires a lot of descriptions for sub-configurations.
   "Note": "Please change 'AppearsToBeDefault' to False after changing settings. ItalianCannon will ignore this configuration entry. For headers help, see https://github.com/dotnet/corefx/blob/master/src/System.Net.WebHeaderCollection/src/System/Net/HttpRequestHeader.cs",
   "TeaCupTargets": [
     {
-      "Url": "https://www.baidu.com",
+      "Url": "https://www.contoso.com",
       "Threads": 1
     }
   ],
