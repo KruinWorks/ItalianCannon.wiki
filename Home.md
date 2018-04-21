@@ -29,7 +29,7 @@ There still requires a lot of descriptions for sub-configurations.
   ],
   "EnableAnimations": false,
   "EnableColors": true,
-  "VerboseMode": false,
+  "SilentMode": false,
   "RandomPOST": false,
   "RandomPOSTRate": 1,
   "RandomPOSTLength": 0,
@@ -47,7 +47,7 @@ Detailed configurations guide:
 | `URL` | `String` | Request URL |
 | `Threads` | `Int32` | Quantity of threads. |
 | `IntervalPerThread` | `Int32` / Milliseconds | Request interval of each thread. |
-| `MaxRequestsPerThread` | `Int32` | Maximum request count of each thread. |
+| `MaxRequestsPerThread` | `Int32` | Maximum request count of each thread. Set to `0` to disable. |
 | `UserAgent` | `String` | User agent. |
 | `AppearsToBeDefault` | `Boolean` | MUST be edited to false. |
 | `DisableSSLValidation` | `Boolean` | Disables the SSL Certificate Validation. |
@@ -57,7 +57,7 @@ Detailed configurations guide:
 | `Content` | `String` | Content sent along with headers. |
 | `EnableAnimations` | `Boolean` | Enable animations to get a direct view of status and statistics. |
 | `EnableColors` | `Boolean` | Enables colored outputs. |
-| `VerboseMode` | `Boolean` | Disable most info outputs. |
+| `SilentMode` | `Boolean` | Disable most info outputs. |
 | `RandomPOST` | `Boolean` | Send `POST` requests randomly. |
 | `RandomPOSTRate` | `Byte` (0 ~ 100) | The probability of sending `POST` requests. |
 | `RandomPOSTLength` | `Int32` | Data length of `POST` requests. |
